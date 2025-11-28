@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>나의 포트폴리오</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 20px; text-align: center; }
+        header { background: #333; color: white; padding: 20px; margin-bottom: 30px; }
+        .project-card { border: 1px solid #ddd; margin: 10px auto; padding: 15px; width: 60%; border-radius: 8px; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); text-align: left; }
+        .btn { padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>안녕하세요.</h1>
+    </header>
+
+    <h2>📂 My Projects</h2>
+    <% projects.forEach(p => { %>
+        <div class="project-card">
+            <h3><%= p.title %></h3>
+            <p><strong>기술 스택:</strong> <%= p.tech_stack %></p>
+            <p><%= p.description %></p>
+            <% if(p.github_link) { %>
+                <a href="<%= p.github_link %>" target="_blank">GitHub 바로가기</a>
+            <% } %>
+        </div>
+    <% }) %>
+    
+    <br><br>
+    <a href="/add" class="btn">프로젝트 추가하기</a>
+</body>
+</html>
